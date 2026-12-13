@@ -1,0 +1,39 @@
+{
+  "status": { "open": true, "text": "Open to work · Lucknow | Remote" },
+  "role": "IT Trainee working in Python programming, emerging technologies, and AI evaluation & prompting.",
+  "about": [
+    "I am a first-year Diploma student in Information Technology. I am passionate about technology, programming, and software development. I am currently building my technical skills and exploring new technologies.",
+    "My goal is to gain practical experience through projects and internships and build a successful career in the IT industry."
+  ],
+  "skills": [
+    { "name": "Python", "lead": true },
+    { "name": "Artificial Intelligence (AI)", "lead": true },
+    { "name": "JavaScript", "lead": false },
+    { "name": "HTML & CSS", "lead": false },
+    { "name": "Technical Support", "lead": false },
+    { "name": "Computer Science", "lead": false }
+  ],
+  "projects": [
+    {
+      "name": "PDF Saathi",
+      "tag": "Web + Android app",
+      "summary": "Free PDF tools in one app. Make a PDF from photos or files, turn a PDF into photos, compress a PDF to an exact size, and edit PDF text. No login. Works offline.",
+      "note": "Built with HTML, CSS and JavaScript. Available as a website and an Android app.",
+      "url": "https://alokpatel21.github.io/pdf-saathi/",
+      "image": "proj-pdf-saathi.jpg"
+    },
+    {
+      "name": "Smart Student Study Planner",
+      "tag": "Web project",
+      "summary": "App name: CampusSaathi. A simple place for students to add study tasks, write quick notes and see how much they have completed.",
+      "note": "This is just a small attempt. I am still learning and I want to build bigger projects.",
+      "url": "https://alokpatel21.github.io/Smart-Student-Study-Planner/",
+      "image": "proj-campussaathi.jpg"
+    }
+  ],
+  "contact": {
+    "email": "alokpatel21111@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/alok-patel-9a74a9373",
+    "github": "https://github.com/alokpatel21"
+  }
+}

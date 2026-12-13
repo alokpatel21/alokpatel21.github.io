@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B3A">
+<title>Owner login | Alok Patel</title>
+<style>
+/* Layout: one narrow column, cards for each part of the site, a sticky save bar. Same navy and yellow as the portfolio. */
+:root {
+  color-scheme: light;
+  --bg: #F3F5FA; --fg: #0B1B3A; --muted: #475674; --surface: #FFFFFF; --line: #D6DCEA;
+  --accent: #F5C82E; --accent-ink: #0B1B3A; --link: #1450C8; --red: #C62828; --red-soft: #FDE7E5; --ok: #0F7A56; --ok-soft: #DDF5EA;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #081229; --fg: #EAF0FF; --muted: #A3B0D0; --surface: #0F1D3C; --line: #22335C; --link: #8DB4FF; --red: #FF8A80; --red-soft: #3B1D26; --ok: #5FD3A5; --ok-soft: #12332A; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #081229; --fg: #EAF0FF; --muted: #A3B0D0; --surface: #0F1D3C; --line: #22335C; --link: #8DB4FF; --red: #FF8A80; --red-soft: #3B1D26; --ok: #5FD3A5; --ok-soft: #12332A; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 20px 120px; }
+[hidden] { display: none !important; }
+a { color: var(--link); }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.02em; line-height: 1.15; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 16px; }
+.lead { color: var(--muted); margin: 8px 0 0; }
+label.f { display: block; font-weight: 700; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; }
+label.f:first-of-type { margin-top: 0; }
+.field { width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); }
+textarea.field { min-height: 90px; resize: vertical; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1.5px solid var(--fg); background: var(--fg); color: var(--bg); border-radius: 8px; padding: 11px 18px; font-weight: 700; font-size: 15px; }
+.btn.alt { background: transparent; color: var(--fg); }
+.btn.yel { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.danger { background: transparent; color: var(--red); border-color: var(--red); }
+.btn.sm { padding: 7px 12px; font-size: 13.5px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; margin-top: 14px; }
+.chk input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--fg); }
+.msg { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 14.5px; overflow-wrap: anywhere; }
+.msg.err { background: var(--red-soft); border: 1px solid var(--red); }
+.msg.ok { background: var(--ok-soft); border: 1px solid var(--ok); }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 700; }
+ol { padding-left: 22px; margin: 10px 0 0; } li { margin: 6px 0; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: var(--bg); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.who { font-size: 14px; color: var(--muted); }
+.plist { display: grid; gap: 10px; }
+.pitem { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; background: var(--bg); }
+.pitem b { display: block; overflow-wrap: anywhere; }
+.pitem small { color: var(--muted); overflow-wrap: anywhere; }
+.pform { margin-top: 14px; border: 2px solid var(--accent); border-radius: 10px; padding: 14px; background: var(--surface); }
+.prev { max-width: 160px; border-radius: 8px; border: 1px solid var(--line); display: block; margin-top: 10px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); z-index: 5; }
+.bar .in { max-width: 720px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.bar span { font-size: 14px; color: var(--muted); }
+.dirty { color: var(--red); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div id="login">
+    <h1>Owner login</h1>
+    <p class="lead">Only the site owner can change this website. Login with your GitHub access token.</p>
+    <div class="card">
+      <label class="f" for="tok">GitHub access token</label>
+      <input class="field" id="tok" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+      <label class="chk"><input type="checkbox" id="stay"><span>Stay signed in on this phone. Use this only on your own phone.</span></label>
+      <div class="row" style="margin-top:16px"><button class="btn yel" id="go" type="button">Login</button><a href="./" class="btn alt" style="text-decoration:none">Back to website</a></div>
+      <div id="login-msg"></div>
+    </div>
+    <details class="card">
+      <summary>How do I get a token?</summary>
+      <ol>
+        <li>Open GitHub, tap your photo, then <b>Settings</b>.</li>
+        <li>Scroll down to <b>Developer settings → Personal access tokens → Fine-grained tokens</b>.</li>
+        <li>Tap <b>Generate new token</b>. Name: <code>portfolio-admin</code>. Expiration: 1 year.</li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <code>alokpatel21.github.io</code>.</li>
+        <li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Tap <b>Generate token</b>, copy it, and paste it above. GitHub shows it only once, so keep it somewhere safe.</li>
+      </ol>
+      <p class="lead">This token can only edit this one website's files. Never share it with anyone.</p>
+    </details>
+  </div>
+
+  <!-- EDITOR -->
+  <div id="editor" hidden>
+    <div class="top">
+      <div><h1>Edit my website</h1><div class="who" id="who"></div></div>
+      <div class="row"><a class="btn alt sm" href="./" target="_blank" rel="noopener" style="text-decoration:none">View site</a><button class="btn alt sm" id="logout" type="button">Logout</button></div>
+    </div>
+    <div id="ed-msg"></div>
+
+    <div class="card">
+      <h2>Top of the page</h2>
+      <label class="chk" style="margin-top:0"><input type="checkbox" id="s-open"><span>Show the "Open to work" label</span></label>
+      <label class="f" for="s-text">Label text</label>
+      <input class="field" id="s-text" type="text" maxlength="80">
+      <label class="f" for="role">Intro line under my name</label>
+      <textarea class="field" id="role" maxlength="220"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>About me</h2>
+      <label class="f" for="about">Text (leave a blank line between paragraphs)</label>
+      <textarea class="field" id="about" style="min-height:170px"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Skills</h2>
+      <label class="f" for="skills">One skill per line. Put * at the start to highlight it in yellow.</label>
+      <textarea class="field" id="skills" style="min-height:140px" spellcheck="false"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>Projects</h2>
+      <div class="plist" id="plist"></div>
+      <div class="row" style="margin-top:14px"><button class="btn yel" id="padd" type="button">+ Add project</button></div>
+      <div class="pform" id="pform" hidden>
+        <h2 id="pf-title">Add project</h2>
+        <label class="f" for="p-name">Project name *</label><input class="field" id="p-name" type="text" maxlength="80">
+        <label class="f" for="p-tag">Small label (example: Web app)</label><input class="field" id="p-tag" type="text" maxlength="40">
+        <label class="f" for="p-sum">What it does</label><textarea class="field" id="p-sum" maxlength="400"></textarea>
+        <label class="f" for="p-note">Extra line (optional)</label><input class="field" id="p-note" type="text" maxlength="200">
+        <label class="f" for="p-url">Project link</label><input class="field" id="p-url" type="url" placeholder="https://…" inputmode="url">
+        <label class="f" for="p-img">Screenshot (optional)</label>
+        <input class="field" id="p-img" type="file" accept="image/*">
+        <img class="prev" id="p-prev" alt="Screenshot preview" hidden>
+        <button class="btn danger sm" id="p-noimg" type="button" style="margin-top:10px" hidden>Remove screenshot</button>
+        <div id="pf-msg"></div>
+        <div class="row" style="margin-top:16px"><button class="btn yel" id="p-ok" type="button">Done</button><button class="btn alt" id="p-cancel" type="button">Cancel</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Contact</h2>
+      <label class="f" for="c-mail">Email</label><input class="field" id="c-mail" type="email" inputmode="email">
+      <label class="f" for="c-in">LinkedIn link</label><input class="field" id="c-in" type="url" inputmode="url">
+      <label class="f" for="c-gh">GitHub link</label><input class="field" id="c-gh" type="url" inputmode="url">
+    </div>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden><div class="in"><span id="state">No changes</span><button class="btn yel" id="save" type="button" disabled>Save changes</button></div></div>
+
+<script>
+(function () {
+  "use strict";
+  /* Where the website lives. Only the owner's own account can save here. */
+  var OWNER = "alokpatel21", REPO = "alokpatel21.github.io", BRANCH = "main", API = "https://api.github.com";
+  var DEFAULT = {
+  "status": { "open": true, "text": "Open to work · Lucknow | Remote" },
+  "role": "IT Trainee working in Python programming, emerging technologies, and AI evaluation & prompting.",
+  "about": [
+    "I am a first-year Diploma student in Information Technology. I am passionate about technology, programming, and software development. I am currently building my technical skills and exploring new technologies.",
+    "My goal is to gain practical experience through projects and internships and build a successful career in the IT industry."
+  ],
+  "skills": [
+    { "name": "Python", "lead": true },
+    { "name": "Artificial Intelligence (AI)", "lead": true },
+    { "name": "JavaScript", "lead": false },
+    { "name": "HTML & CSS", "lead": false },
+    { "name": "Technical Support", "lead": false },
+    { "name": "Computer Science", "lead": false }
+  ],
+  "projects": [
+    {
+      "name": "PDF Saathi",
+      "tag": "Web + Android app",
+      "summary": "Free PDF tools in one app. Make a PDF from photos or files, turn a PDF into photos, compress a PDF to an exact size, and edit PDF text. No login. Works offline.",
+      "note": "Built with HTML, CSS and JavaScript. Available as a website and an Android app.",
+      "url": "https://alokpatel21.github.io/pdf-saathi/",
+      "image": "proj-pdf-saathi.jpg"
+    },
+    {
+      "name": "Smart Student Study Planner",
+      "tag": "Web project",
+      "summary": "App name: CampusSaathi. A simple place for students to add study tasks, write quick notes and see how much they have completed.",
+      "note": "This is just a small attempt. I am still learning and I want to build bigger projects.",
+      "url": "https://alokpatel21.github.io/Smart-Student-Study-Planner/",
+      "image": "proj-campussaathi.jpg"
+    }
+  ],
+  "contact": {
+    "email": "alokpatel21111@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/alok-patel-9a74a9373",
+    "github": "https://github.com/alokpatel21"
+  }
+};
+  var $ = function (s) { return document.querySelector(s); };
+  var tok = null, data = null, sha = null, dirty = false, editing = -1, pend = null;
+
+  function msg(sel, text, kind) { var b = $(sel); b.innerHTML = ""; if (!text) return; var d = document.createElement("div"); d.className = "msg " + (kind || "err"); d.setAttribute("role", kind === "ok" ? "status" : "alert"); d.textContent = text; b.appendChild(d); }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || ""); }
+  function b64enc(str) { var bytes = new TextEncoder().encode(str), s = "", i; for (i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+  function b64dec(b) { var s = atob(b.replace(/\s/g, "")), a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new TextDecoder().decode(a); }
+  function setDirty(v) { dirty = v; $("#save").disabled = !v; var s = $("#state"); s.textContent = v ? "Unsaved changes" : "All changes saved"; s.className = v ? "dirty" : ""; }
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  async function gh(method, path, body) {
+    var r = await fetch(API + path, { method: method, headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    var j = null; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, json: j };
+  }
+  function store(t, keep) { try { sessionStorage.removeItem("ps_tok"); localStorage.removeItem("ps_tok"); (keep ? localStorage : sessionStorage).setItem("ps_tok", t); } catch (e) {} }
+  function forget() { try { sessionStorage.removeItem("ps_tok"); localStorage.removeItem("ps_tok"); } catch (e) {} }
+
+  async function login(t, keep, silent) {
+    tok = t.trim(); if (!tok) { msg("#login-msg", "Paste your token first."); return; }
+    $("#go").disabled = true; msg("#login-msg", "");
+    try {
+      var u = await gh("GET", "/user");
+      if (u.status === 401) throw new Error("This token is not valid or has expired. Make a new token and try again.");
+      if (!u.ok) throw new Error("Could not reach GitHub. Check your internet and try again.");
+      if (String(u.json.login).toLowerCase() !== OWNER.toLowerCase()) throw new Error("This token belongs to a different GitHub account. Only the site owner can login.");
+      var rp = await gh("GET", "/repos/" + OWNER + "/" + REPO);
+      if (!rp.ok) throw new Error("This token cannot see the repository " + REPO + ". When you make the token, choose that repository.");
+      if (!(rp.json.permissions && rp.json.permissions.push)) throw new Error("This token can only read the site. Set Contents to Read and write.");
+      store(tok, keep); $("#who").textContent = "Signed in as " + u.json.login;
+      await load(); $("#login").hidden = true; $("#editor").hidden = false; $("#bar").hidden = false;
+    } catch (e) { tok = null; if (!silent) msg("#login-msg", e.message || "Login failed."); else forget(); }
+    $("#go").disabled = false;
+  }
+  async function load() {
+    var r = await gh("GET", "/repos/" + OWNER + "/" + REPO + "/contents/data.json?ref=" + BRANCH + "&ts=" + Date.now());
+    if (r.ok) { data = JSON.parse(b64dec(r.json.content)); sha = r.json.sha; }
+    else if (r.status === 404) { data = JSON.parse(JSON.stringify(DEFAULT)); sha = null; }
+    else throw new Error("Could not load the website data (error " + r.status + ").");
+    fill(); setDirty(false);
+  }
+
+  /* ---- fill the form from data ---- */
+  function fill() {
+    var st = data.status || {}; $("#s-open").checked = !!st.open; $("#s-text").value = st.text || ""; $("#role").value = data.role || "";
+    $("#about").value = (data.about || []).join("\n\n");
+    $("#skills").value = (data.skills || []).map(function (s) { return (s.lead ? "*" : "") + s.name; }).join("\n");
+    var c = data.contact || {}; $("#c-mail").value = c.email || ""; $("#c-in").value = c.linkedin || ""; $("#c-gh").value = c.github || "";
+    drawProjects(); $("#pform").hidden = true;
+  }
+  function pull() {
+    data.status = { open: $("#s-open").checked, text: $("#s-text").value.trim() };
+    data.role = $("#role").value.trim();
+    data.about = $("#about").value.split(/\n\s*\n/).map(function (t) { return t.trim(); }).filter(Boolean);
+    data.skills = $("#skills").value.split("\n").map(function (l) { l = l.trim(); if (!l) return null; var lead = l[0] === "*"; return { name: lead ? l.slice(1).trim() : l, lead: lead }; }).filter(function (s) { return s && s.name; });
+    data.contact = { email: $("#c-mail").value.trim(), linkedin: $("#c-in").value.trim(), github: $("#c-gh").value.trim() };
+  }
+  ["s-open", "s-text", "role", "about", "skills", "c-mail", "c-in", "c-gh"].forEach(function (id) { $("#" + id).addEventListener("input", function () { setDirty(true); }); });
+
+  /* ---- projects ---- */
+  function drawProjects() {
+    var box = $("#plist"); box.innerHTML = "";
+    if (!data.projects.length) { var e = document.createElement("p"); e.className = "lead"; e.textContent = "No projects yet. Tap Add project."; box.appendChild(e); }
+    data.projects.forEach(function (p, i) {
+      var it = document.createElement("div"); it.className = "pitem";
+      var t = document.createElement("div"); var b = document.createElement("b"); b.textContent = p.name; var s = document.createElement("small"); s.textContent = (p.tag ? p.tag + " · " : "") + (p.url || "no link"); t.appendChild(b); t.appendChild(s); it.appendChild(t);
+      var r = document.createElement("div"); r.className = "row";
+      function mk(label, cls, fn, dis) { var x = document.createElement("button"); x.type = "button"; x.className = "btn sm " + cls; x.textContent = label; x.disabled = !!dis; x.addEventListener("click", fn); r.appendChild(x); return x; }
+      mk("Edit", "alt", function () { openForm(i); });
+      mk("↑", "alt", function () { var a = data.projects; var tmp = a[i - 1]; a[i - 1] = a[i]; a[i] = tmp; drawProjects(); setDirty(true); }, i === 0);
+      mk("↓", "alt", function () { var a = data.projects; var tmp = a[i + 1]; a[i + 1] = a[i]; a[i] = tmp; drawProjects(); setDirty(true); }, i === data.projects.length - 1);
+      var del = mk("Delete", "danger", function () { if (del.dataset.sure) { data.projects.splice(i, 1); drawProjects(); setDirty(true); } else { del.dataset.sure = "1"; del.textContent = "Tap again to delete"; setTimeout(function () { del.dataset.sure = ""; del.textContent = "Delete"; }, 3500); } });
+      it.appendChild(r); box.appendChild(it);
+    });
+  }
+  function openForm(i) {
+    editing = i; pend = null; var p = i >= 0 ? data.projects[i] : { name: "", tag: "", summary: "", note: "", url: "", image: "" };
+    $("#pf-title").textContent = i >= 0 ? "Edit project" : "Add project";
+    $("#p-name").value = p.name; $("#p-tag").value = p.tag || ""; $("#p-sum").value = p.summary || ""; $("#p-note").value = p.note || ""; $("#p-url").value = p.url || ""; $("#p-img").value = "";
+    pend = { image: p.image || "", file: null }; showPrev(); msg("#pf-msg", ""); $("#pform").hidden = false; $("#pform").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function showPrev() {
+    var im = $("#p-prev"), has = pend && (pend.file || pend.image);
+    if (pend && pend.file) im.src = pend.url; else if (pend && pend.image) im.src = pend.image; else im.removeAttribute("src");
+    im.hidden = !has; $("#p-noimg").hidden = !has;
+  }
+  $("#padd").addEventListener("click", function () { openForm(-1); });
+  $("#p-cancel").addEventListener("click", function () { $("#pform").hidden = true; });
+  $("#p-noimg").addEventListener("click", function () { pend = { image: "", file: null }; $("#p-img").value = ""; showPrev(); });
+  $("#p-img").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var im = new Image(), u = URL.createObjectURL(f);
+    im.onload = function () {
+      var sc = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.naturalWidth * sc)); cv.height = Math.max(1, Math.round(im.naturalHeight * sc));
+      var c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u);
+      cv.toBlob(function (b) { if (!b) { msg("#pf-msg", "Could not read that picture."); return; } pend = { image: "", file: b, url: URL.createObjectURL(b) }; msg("#pf-msg", ""); showPrev(); }, "image/jpeg", 0.82);
+    };
+    im.onerror = function () { msg("#pf-msg", "Could not read that picture. Try a JPG or PNG."); };
+    im.src = u;
+  });
+  $("#p-ok").addEventListener("click", function () {
+    var name = $("#p-name").value.trim(), url = $("#p-url").value.trim();
+    if (!name) { msg("#pf-msg", "Type the project name."); return; }
+    if (url && !safeUrl(url)) { msg("#pf-msg", "The link must start with https://"); return; }
+    var p = { name: name, tag: $("#p-tag").value.trim(), summary: $("#p-sum").value.trim(), note: $("#p-note").value.trim(), url: url, image: pend ? pend.image : "" };
+    if (pend && pend.file) p._file = pend.file;
+    if (editing >= 0) data.projects[editing] = p; else data.projects.unshift(p);
+    $("#pform").hidden = true; drawProjects(); setDirty(true);
+  });
+
+  /* ---- save ---- */
+  function slug(s) { return (s || "project").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "project"; }
+  function blobB64(b) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1]); }; r.onerror = rej; r.readAsDataURL(b); }); }
+  $("#save").addEventListener("click", async function () {
+    var btn = this; pull(); msg("#ed-msg", "");
+    if (data.contact.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.contact.email)) { msg("#ed-msg", "The email address does not look right."); return; }
+    if ((data.contact.linkedin && !safeUrl(data.contact.linkedin)) || (data.contact.github && !safeUrl(data.contact.github))) { msg("#ed-msg", "LinkedIn and GitHub links must start with https://"); return; }
+    btn.disabled = true; $("#state").textContent = "Saving…"; $("#state").className = "";
+    try {
+      for (var i = 0; i < data.projects.length; i++) {
+        var p = data.projects[i];
+        if (p._file) {
+          var path = "img/" + slug(p.name) + "-" + Date.now() + ".jpg";
+          var up = await gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/" + path, { message: "Add screenshot for " + p.name, content: await blobB64(p._file), branch: BRANCH });
+          if (!up.ok) throw new Error("Could not upload the screenshot for " + p.name + " (error " + up.status + ").");
+          p.image = path; delete p._file;
+        }
+      }
+      var clean = JSON.stringify(data, function (k, v) { return k[0] === "_" ? undefined : v; }, 2) + "\n";
+      var body = { message: "Update website from admin page", content: b64enc(clean), branch: BRANCH }; if (sha) body.sha = sha;
+      var r = await gh("PUT", "/repos/" + OWNER + "/" + REPO + "/contents/data.json", body);
+      if (r.status === 409 || r.status === 422) throw new Error("The website data changed somewhere else (maybe another phone). Reload this page, then make your change again.");
+      if (r.status === 401 || r.status === 403) throw new Error("GitHub refused the save. Your token may have expired or lost write permission. Logout and login with a new token.");
+      if (!r.ok) throw new Error("Could not save (error " + r.status + ").");
+      sha = r.json.content.sha; drawProjects(); setDirty(false);
+      msg("#ed-msg", "Saved. Your website will show the changes in about 1 minute.", "ok");
+    } catch (e) { setDirty(true); msg("#ed-msg", e.message || "Could not save. Please try again."); }
+    btn.disabled = !dirty;
+  });
+
+  /* ---- login / logout ---- */
+  $("#go").addEventListener("click", function () { login($("#tok").value, $("#stay").checked, false); });
+  $("#tok").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#go").click(); });
+  $("#logout").addEventListener("click", function () { if (dirty && !confirmLeave()) return; forget(); tok = null; data = null; location.reload(); });
+  function confirmLeave() { var b = $("#logout"); if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = "Unsaved! Tap again"; setTimeout(function () { b.dataset.sure = ""; b.textContent = "Logout"; }, 3500); return false; }
+  var saved = null; try { saved = sessionStorage.getItem("ps_tok") || localStorage.getItem("ps_tok"); } catch (e) {}
+  if (saved) login(saved, !!(function () { try { return localStorage.getItem("ps_tok"); } catch (e) { return null; } })(), true);
+})();
+</script>
+</body>
+</html>
